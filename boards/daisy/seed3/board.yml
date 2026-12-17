@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zephyrproject-rtos/zephyr/refs/heads/main/scripts/schemas/board-schema.yaml
+board:
+  name: seed3
+  full_name: Seed3
+  vendor: daisy
+  revision:
+    format: number
+    default: "5"
+    revisions:
+      - name: "5"
+  socs:
+    - name: stm32h750xx

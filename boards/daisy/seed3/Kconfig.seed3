@@ -1,0 +1,2 @@
+config BOARD_SEED3
+	select SOC_STM32H750XX
