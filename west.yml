@@ -1,6 +1,6 @@
 manifest:
   self:
-    path: .
+    path: winslow2
 
   remotes:
     - name: zephyrproject-rtos
