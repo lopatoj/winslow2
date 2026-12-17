@@ -1,0 +1,4 @@
+[manifest]
+path = winslow2
+file = west.yml
+
