@@ -1,0 +1,18 @@
+CompileFlags:
+  CompilationDatabase: build
+  Remove:
+    - -fno-printf-return-value
+    - -fno-reorder-functions
+    - -fno-defer-pop
+    - -mfp16-format=*
+    - --param=*
+    - -specs=*
+    - -fstrict-volatile-bitfields
+
+Diagnostics:
+  Suppress:
+    - drv_unknown_argument
+    - drv_unsupported_opt
+  ClangTidy:
+    CheckOptions:
+      bugprone-sizeof-expression.WarnOnSizeOfCompareToConstant: false

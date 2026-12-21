@@ -1,0 +1,24 @@
+#ifndef WINSLOW2__INPUT_H
+#define WINSLOW2__INPUT_H
+
+#define INPUT_POT_0 0x000
+#define INPUT_POT_1 0x001
+#define INPUT_POT_2 0x002
+#define INPUT_POT_3 0x003
+#define INPUT_POT_4 0x004
+#define INPUT_POT_5 0x005
+#define INPUT_POT_6 0x006
+#define INPUT_POT_7 0x007
+#define INPUT_POT_8 0x008
+#define INPUT_BTN_0 0x010
+#define INPUT_BTN_1 0x011
+#define INPUT_BTN_2 0x012
+#define INPUT_BTN_3 0x013
+#define INPUT_BTN_4 0x014
+#define INPUT_BTN_5 0x015
+#define INPUT_BTN_6 0x016
+#define INPUT_ENC_0 0x109
+#define INPUT_ENC_1 0x10A
+#define INPUT_ENC_2 0x10B
+
+#endif // WINSLOW2__INPUT_H

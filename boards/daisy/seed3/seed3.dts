@@ -73,3 +73,16 @@ zephyr_udc0: &usbotg_fs {
 		compatible = "zephyr,cdc-acm-uart";
 	};
 };
+
+&adc12_common {
+	st,adc-clock-source = "SYNC";
+	st,adc-prescaler = <4>;
+	status = "okay";
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_inp10_pc0 &adc1_inp15_pa3 &adc1_inp5_pb1 &adc1_inp7_pa7 &adc1_inp3_pa6
+							 &adc1_inp11_pc1 &adc1_inp4_pc4 &adc1_inp19_pa5 &adc1_inp18_pa4>;
+	pinctrl-names = "default";
+	status = "okay";
+};
