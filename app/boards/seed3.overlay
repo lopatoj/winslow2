@@ -1,0 +1,275 @@
+#include <app/input.h>
+#include <zephyr/dt-bindings/adc/adc.h>
+
+/ {
+	aliases {
+		sw0 = &sw0;
+	};
+
+	encoders {
+		enc0: encoder_0 {
+			compatible = "gpio-qdec";
+			gpios = <&gpiob 12 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>,
+							<&gpioc 11 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			steps-per-period = <2>;
+			sample-time-us = <2000>;
+			idle-timeout-ms = <200>;
+			zephyr,axis = <INPUT_ENC_0>;
+		};
+
+		enc1: encoder_1 {
+			compatible = "gpio-qdec";
+			gpios = <&gpiob 6 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>,
+							<&gpiob 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			steps-per-period = <2>;
+			sample-time-us = <2000>;
+			idle-timeout-ms = <200>;
+			zephyr,axis = <INPUT_ENC_1>;
+		};
+
+		enc2: encoder_2 {
+			compatible = "gpio-qdec";
+			gpios = <&gpiob 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>,
+							<&gpiob 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			steps-per-period = <2>;
+			sample-time-us = <2000>;
+			idle-timeout-ms = <200>;
+			zephyr,axis = <INPUT_ENC_2>;
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+		polling-mode;
+		debounce-interval-ms = <10>;
+
+		sw0: button_0 {
+			label = "SW0";
+			gpios = <&gpioc 10 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+			zephyr,code = <INPUT_BTN_0>;
+		};
+
+		sw1: button_1 {
+			label = "SW1";
+			gpios = <&gpioc 9 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+			zephyr,code = <INPUT_BTN_1>;
+		};
+
+		sw2: button_2 {
+			label = "SW2";
+			gpios = <&gpioc 8 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+			zephyr,code = <INPUT_BTN_2>;
+		};
+
+		sw3: button_3 {
+			label = "SW3";
+			gpios = <&gpiod 2 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+			zephyr,code = <INPUT_BTN_3>;
+		};
+
+		sw4: button_4 {
+			label = "SW4";
+			gpios = <&gpioc 12 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+			zephyr,code = <INPUT_BTN_4>;
+		};
+
+		sw5: button_5 {
+			label = "SW5";
+			gpios = <&gpiog 10 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+			zephyr,code = <INPUT_BTN_5>;
+		};
+
+		sw6: button_6 {
+			label = "SW6";
+			gpios = <&gpiob 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			zephyr,code = <INPUT_BTN_6>;
+		};
+	};
+
+	pots {
+		compatible = "analog-axis";
+		poll-period-ms = <10>;
+
+		pot0 {
+			io-channels = <&adc1 3>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_0>;
+		};
+
+		pot1 {
+			io-channels = <&adc1 4>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_1>;
+		};
+
+		pot2 {
+			io-channels = <&adc1 5>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_2>;
+		};
+
+		pot3 {
+			io-channels = <&adc1 7>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_3>;
+		};
+
+		pot4 {
+			io-channels = <&adc1 10>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_4>;
+		};
+
+		pot5 {
+			io-channels = <&adc1 11>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_5>;
+		};
+
+		pot6 {
+			io-channels = <&adc1 15>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_6>;
+		};
+
+		pot7 {
+			io-channels = <&adc1 18>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_7>;
+		};
+
+		pot8 {
+			io-channels = <&adc1 19>;
+			in-min = <0>;
+			in-max = <1024>;
+			out-min = <0>;
+			out-max = <16383>;
+			zephyr,axis = <INPUT_POT_8>;
+		};
+	};
+
+	usb_midi: usb_midi {
+		compatible = "zephyr,midi2-device";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		label = "Winslow";
+		status = "okay";
+
+		midi_out@0 {
+			reg = <0 1>;
+			protocol = "midi1-up-to-128b";
+			terminal-type = "bidirectional";
+			label = "Winslow MIDI Controller";
+		};
+	};
+};
+
+&adc1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@a {
+		reg = <10>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@f {
+		reg = <15>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@5 {
+		reg = <5>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@7 {
+		reg = <7>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@3 {
+		reg = <3>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@b {
+		reg = <11>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@4 {
+		reg = <4>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@13 {
+		reg = <19>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+
+	channel@12 {
+		reg = <18>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 65)>;
+		zephyr,oversampling = <4>;
+		zephyr,resolution = <10>;
+	};
+};
